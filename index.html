@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матрица Судьбы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <h1>Квантовая Матрица Судьбы</h1>
+    <div class="input">
+        <label>Введите дату рождения:</label>
+        <select id="daySelect" class="date-select">
+            <option value="">День</option>
+        </select>
+        <select id="monthSelect" class="date-select">
+            <option value="">Месяц</option>
+            <option value="1">Январь</option>
+            <option value="2">Февраль</option>
+            <option value="3">Март</option>
+            <option value="4">Апрель</option>
+            <option value="5">Май</option>
+            <option value="6">Июнь</option>
+            <option value="7">Июль</option>
+            <option value="8">Август</option>
+            <option value="9">Сентябрь</option>
+            <option value="10">Октябрь</option>
+            <option value="11">Ноябрь</option>
+            <option value="12">Декабрь</option>
+        </select>
+        <select id="yearSelect" class="date-select">
+            <option value="">Год</option>
+        </select>
+        <button type="button" onclick="calculateMatrix()">Рассчитать</button>
+    </div>
+
+    <h4 id="yourage"></h4>
+    <h4 id="personalpower"></h4>
+    <h4 id="ancestralpower"></h4>
+    <h4 id="soulevolution"></h4>
+
+    <div id="matrix" class="matrix-container">
+        <svg viewBox="0 0 175 175">
+            <!-- Base Square -->
+            <rect class="base-square" x="45" y="45" width="80" height="80" />
+
+            <!-- Rotated Square -->
+            <rect class="rotated-square" x="45" y="45" width="80" height="80" />
+
+            <!-- Big lines -->
+            <!-- Vertical -->
+            <line x1="85" y1="45" x2="85" y2="85" stroke="black" stroke-width="0.5" />
+            <!-- diagonal from left top corner -->
+            <line x1="57" y1="57" x2="65.3" y2="65.3" stroke="black" stroke-width="0.5" />
+            <line x1="69" y1="69" x2="85" y2="85" stroke="black" stroke-width="0.5" />
+            <!-- diagonal from right bottom corner -->
+            <line x1="113" y1="113" x2="85" y2="85" stroke="black" stroke-width="0.5" />
+            <!-- diagonal from left bottom corner -->
+            <line x1="85" y1="85" x2="70" y2="100" stroke="black" stroke-width="0.5" />
+            <line x1="66" y1="103" x2="57" y2="113" stroke="black" stroke-width="0.5" />
+            <!-- diagonal from right top corner -->
+            <line x1="113" y1="57" x2="85" y2="85" stroke="black" stroke-width="0.5" />
+            <!-- horizontal -->
+            <line x1="45" y1="85" x2="85" y2="85" stroke="black" stroke-width="0.5" />
+
+            <!-- Short lines -->
+            <!-- left top -->
+            <line x1="45" y1="68.5" x2="61.5" y2="85" stroke="black" stroke-width="0.5" />
+            <!-- left bottom -->
+            <line x1="45" y1="101.5" x2="61.5" y2="85" stroke="black" stroke-width="0.5" />
+            <!-- top left -->
+            <line x1="68.5" y1="45" x2="85" y2="61.5" stroke="black" stroke-width="0.5" />
+            <!-- top right -->
+            <line x1="101.5" y1="45" x2="85" y2="61.5" stroke="black" stroke-width="0.5" />
+            <!-- bottom right -->
+            <line x1="101.5" y1="101.5" x2="101.5" y2="125" stroke="black" stroke-width="0.5" />
+            <!-- right bottom -->
+            <line x1="101.5" y1="101.5" x2="125" y2="101.5" stroke="black" stroke-width="0.5" />
+            <!-- love line -->
+            <line x1="85" y1="125" x2="101.5" y2="101.5" stroke="black" stroke-width="0.5" />
+            <!-- money line -->
+            <line x1="125" y1="85" x2="101.5" y2="101.5" stroke="black" stroke-width="0.5" />
+
+            <!-- circle lines -->
+            <!-- start-blue -->
+            <line x1="24" y1="85" x2="41" y2="41" stroke="black" stroke-width="0.3" />
+
+            <circle cx="27.40" cy="76.20" r="0.5" fill="black" />
+            <circle cx="29.10" cy="71.80" r="0.5" fill="black" />
+            <circle cx="30.80" cy="67.40" r="0.5" fill="black" />
+            <circle cx="32.50" cy="63.00" r="0.8" fill="black" />
+            <circle cx="34.20" cy="58.60" r="0.5" fill="black" />
+            <circle cx="35.90" cy="54.20" r="0.5" fill="black" />
+            <circle cx="37.60" cy="49.80" r="0.5" fill="black" />
+
+            <text x="29.4" y="77.20" font-size="1.7" text-anchor="middle" fill="black">1-2</text>
+            <text x="31.1" y="72.80" font-size="1.7" text-anchor="middle" fill="black">2-3</text>
+            <text x="32.8" y="68.40" font-size="1.7" text-anchor="middle" fill="black">3-4</text>
+            <text x="36.5" y="64" font-size="2.2" text-anchor="middle" fill="black">5 лет</text>
+            <text x="36.2" y="59.60" font-size="1.7" text-anchor="middle" fill="black">6-7</text>
+            <text x="37.9" y="55.20" font-size="1.7" text-anchor="middle" fill="black">7-8</text>
+            <text x="39.60" y="50.80" font-size="1.7" text-anchor="middle" fill="black">8-9</text>
+
+            <text id="one-two" x="24.4" y="77.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="two-three" x="26.1" y="72.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="three-four" x="27.8" y="68.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="five" x="29.5" y="64" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="six-seven" x="31.2" y="59.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seven-eight" x="32.9" y="55.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="eight-nine" x="34.6" y="50.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <!-- blue purple -->
+            <line x1="41" y1="41" x2="85" y2="23" stroke="black" stroke-width="0.3" />
+
+            <circle cx="49.80" cy="37.40" r="0.5" fill="black" />
+            <circle cx="54.20" cy="35.60" r="0.5" fill="black" />
+            <circle cx="58.60" cy="33.80" r="0.5" fill="black" />
+            <circle cx="63.00" cy="32.00" r="0.8" fill="black" />
+            <circle cx="67.40" cy="30.20" r="0.5" fill="black" />
+            <circle cx="71.80" cy="28.40" r="0.5" fill="black" />
+            <circle cx="76.20" cy="26.60" r="0.5" fill="black" />
+
+
+            <text x="50.50" y="40" font-size="1.5" text-anchor="middle" fill="black">11-12</text>
+            <text x="55.20" y="38" font-size="1.5" text-anchor="middle" fill="black">12-13</text>
+            <text x="60" y="36.20" font-size="1.5" text-anchor="middle" fill="black">13-14</text>
+            <text x="66.20" y="34.70" font-size="2.2" text-anchor="middle" fill="black">15 лет</text>
+            <text x="68.4" y="32.40" font-size="1.5" text-anchor="middle" fill="black">16-17</text>
+            <text x="73.20" y="31.0" font-size="1.5" text-anchor="middle" fill="black">17-18</text>
+            <text x="76.4" y="28.70" font-size="1.5" text-anchor="middle" fill="black">18-19</text>
+
+            <text id="eleven-twelve" x="47.80" y="36.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="twelve-thirteen" x="52.20" y="34.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="thirteen-fourteen" x="56.60" y="32.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="fifteen" x="61.00" y="31" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="sixteen-seventeen" x="65.40" y="29.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seventeen-eighteen" x="69.80" y="27.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="eighteen-nineteen" x="74.20" y="25.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <!-- purple violet -->
+            <line x1="85" y1="23" x2="129" y2="41" stroke="black" stroke-width="0.3" />
+
+
+            <circle cx="93.80" cy="26.60" r="0.5" fill="black" />
+            <circle cx="98.20" cy="28.40" r="0.5" fill="black" />
+            <circle cx="102.60" cy="30.20" r="0.5" fill="black" />
+            <circle cx="107.00" cy="32.00" r="0.8" fill="black" />
+            <circle cx="111.40" cy="33.80" r="0.5" fill="black" />
+            <circle cx="115.80" cy="35.60" r="0.5" fill="black" />
+            <circle cx="120.20" cy="37.40" r="0.5" fill="black" />
+
+            <text x="93.40" y="28.70" font-size="1.5" text-anchor="middle" fill="black">21-22</text>
+            <text x="97.80" y="30.50" font-size="1.5" text-anchor="middle" fill="black">22-23</text>
+            <text x="102.20" y="32.150" font-size="1.5" text-anchor="middle" fill="black">23-24</text>
+            <text x="104.60" y="35" font-size="2.2" text-anchor="middle" fill="black">25 лет</text>
+            <text x="111" y="36.10" font-size="1.5" text-anchor="middle" fill="black">26-27</text>
+            <text x="115.40" y="37.70" font-size="1.5" text-anchor="middle" fill="black">27-28</text>
+            <text x="119.80" y="39.50" font-size="1.5" text-anchor="middle" fill="black">28-29</text>
+
+            <text id="two1" x="95.80" y="25.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="two2" x="100.20" y="27.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="two3" x="104.60" y="29.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="two5" x="109.00" y="31" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="two6" x="113.40" y="32.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="two7" x="116.80" y="34.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="two8" x="120.200" y="36.40" font-size="2" text-anchor="middle" fill="black">.</text>
+
+            <!-- violet green -->
+            <line x1="129" y1="41" x2="146" y2="85" stroke="black" stroke-width="0.3" />
+
+            <circle cx="132.40" cy="49.80" r="0.5" fill="black" />
+            <circle cx="134.10" cy="54.20" r="0.5" fill="black" />
+            <circle cx="135.80" cy="58.60" r="0.5" fill="black" />
+            <circle cx="137.50" cy="63.00" r="0.8" fill="black" />
+            <circle cx="139.20" cy="67.40" r="0.5" fill="black" />
+            <circle cx="140.90" cy="71.80" r="0.5" fill="black" />
+            <circle cx="142.60" cy="76.20" r="0.5" fill="black" />
+
+            <text x="130.0" y="51.90" font-size="1.5" text-anchor="middle" fill="black">31-32</text>
+            <text x="132.40" y="56.30" font-size="1.5" text-anchor="middle" fill="black">32-33</text>
+            <text x="133.80" y="60.70" font-size="1.5" text-anchor="middle" fill="black">33-34</text>
+            <text x="133.60" y="65.10" font-size="2.2" text-anchor="middle" fill="black">35 лет</text>
+            <text x="137.10" y="69.50" font-size="1.5" text-anchor="middle" fill="black">36-37</text>
+            <text x="138.50" y="73.90" font-size="1.5" text-anchor="middle" fill="black">37-38</text>
+            <text x="140.40" y="78.10" font-size="1.5" text-anchor="middle" fill="black">38-39</text>
+
+            <text id="three1" x="135.40" y="50.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="three2" x="137.10" y="55.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="three3" x="138.80" y="59.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="three5" x="140.50" y="64" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="three6" x="142.20" y="68.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="three7" x="143.90" y="72.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="three8" x="145.60" y="77.20" font-size="2" text-anchor="middle" fill="black">.</text>
+
+
+            <!-- green yellow -->
+            <line x1="146" y1="85" x2="129" y2="129" stroke="black" stroke-width="0.3" />
+
+            <circle cx="142.60" cy="93.80" r="0.5" fill="black" />
+            <circle cx="140.90" cy="98.20" r="0.5" fill="black" />
+            <circle cx="139.20" cy="102.60" r="0.5" fill="black" />
+            <circle cx="137.50" cy="107.00" r="0.8" fill="black" />
+            <circle cx="135.80" cy="111.40" r="0.5" fill="black" />
+            <circle cx="134.10" cy="115.80" r="0.5" fill="black" />
+            <circle cx="132.40" cy="120.20" r="0.5" fill="black" />
+
+            <text x="140.40" y="92.70" font-size="1.5" text-anchor="middle" fill="black">41-42</text>
+            <text x="138.50" y="97.10" font-size="1.5" text-anchor="middle" fill="black">42-43</text>
+            <text x="137.10" y="101.50" font-size="1.5" text-anchor="middle" fill="black">43-44</text>
+            <text x="133.60" y="105.90" font-size="2.2" text-anchor="middle" fill="black">45 лет</text>
+            <text x="133.80" y="110.30" font-size="1.5" text-anchor="middle" fill="black">46-47</text>
+            <text x="131.40" y="114.70" font-size="1.5" text-anchor="middle" fill="black">47-48</text>
+            <text x="130" y="119.10" font-size="1.5" text-anchor="middle" fill="black">48-49</text>
+
+            <text id="four1" x="145.60" y="93.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="four2" x="143.90" y="98.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="four3" x="142.20" y="102.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="four5" x="140.50" y="107" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="four6" x="138.80" y="111.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="four7" x="137.10" y="115.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="four8" x="135.40" y="120.20" font-size="2" text-anchor="middle" fill="black">.</text>
+
+            <!-- yellow red -->
+            <line x1="129" y1="129" x2="85" y2="145" stroke="black" stroke-width="0.3" />
+
+            <circle cx="120.20" cy="132.20" r="0.5" fill="black" />
+            <circle cx="115.80" cy="133.80" r="0.5" fill="black" />
+            <circle cx="111.40" cy="135.40" r="0.5" fill="black" />
+            <circle cx="107.00" cy="137.00" r="0.8" fill="black" />
+            <circle cx="102.60" cy="138.60" r="0.5" fill="black" />
+            <circle cx="98.20" cy="140.20" r="0.5" fill="black" />
+            <circle cx="93.80" cy="141.80" r="0.5" fill="black" />
+
+            <text x="119.80" y="131.10" font-size="1.5" text-anchor="middle" fill="black">51-52</text>
+            <text x="115.40" y="132.70" font-size="1.5" text-anchor="middle" fill="black">52-53</text>
+            <text x="111" y="134.30" font-size="1.5" text-anchor="middle" fill="black">53-54</text>
+            <text x="105.30" y="135.90" font-size="2.2" text-anchor="middle" fill="black">55 лет</text>
+            <text x="102.20" y="137.50" font-size="1.5" text-anchor="middle" fill="black">56-57</text>
+            <text x="97.80" y="139.10" font-size="1.5" text-anchor="middle" fill="black">57-58</text>
+            <text x="93.40" y="140.70" font-size="1.5" text-anchor="middle" fill="black">58-59</text>
+
+            <text id="five1" x="122.20" y="134.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="five2" x="117.80" y="135.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="five3" x="113.40" y="137.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="five5" x="109.00" y="140.40" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="five6" x="104.60" y="140.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="five7" x="100.20" y="142.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="five8" x="95.80" y="143.80" font-size="2" text-anchor="middle" fill="black">.</text>
+
+
+
+            <!-- red orange -->
+            <line x1="85" y1="145" x2="41" y2="129" stroke="black" stroke-width="0.3" />
+
+            <circle cx="76.20" cy="141.80" r="0.5" fill="black" />
+            <circle cx="71.80" cy="140.20" r="0.5" fill="black" />
+            <circle cx="67.40" cy="138.60" r="0.5" fill="black" />
+            <circle cx="63.00" cy="137.00" r="0.8" fill="black" />
+            <circle cx="58.60" cy="135.40" r="0.5" fill="black" />
+            <circle cx="54.20" cy="133.80" r="0.5" fill="black" />
+            <circle cx="49.80" cy="132.20" r="0.5" fill="black" />
+
+            <text x="76.80" y="140.70" font-size="1.5" text-anchor="middle" fill="black">61-62</text>
+            <text x="72.40" y="139.10" font-size="1.5" text-anchor="middle" fill="black">62-63</text>
+            <text x="68" y="137.50" font-size="1.5" text-anchor="middle" fill="black">63-64</text>
+            <text x="64.30" y="135.90" font-size="2.2" text-anchor="middle" fill="black">65 лет</text>
+            <text x="59.00" y="134.10" font-size="1.5" text-anchor="middle" fill="black">66-67</text>
+            <text x="54.80" y="132.70" font-size="1.5" text-anchor="middle" fill="black">67-68</text>
+            <text x="50.40" y="131.10" font-size="1.5" text-anchor="middle" fill="black">68-69</text>
+
+            <text id="six1" x="74.20" y="143.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="six2" x="69.80" y="142.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="six3" x="65.40" y="140.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="six5" x="61.00" y="140.40" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="six6" x="56.60" y="137.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="six7" x="52.20" y="135.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="six8" x="47.80" y="134.20" font-size="2" text-anchor="middle" fill="black">.</text>
+
+            <!-- orange start -->
+            <line x1="41" y1="129" x2="24" y2="85" stroke="black" stroke-width="0.3" />
+
+            <circle cx="37.60" cy="120.20" r="0.5" fill="black" />
+            <circle cx="35.90" cy="115.80" r="0.5" fill="black" />
+            <circle cx="34.20" cy="111.40" r="0.5" fill="black" />
+            <circle cx="32.50" cy="107.00" r="0.8" fill="black" />
+            <circle cx="30.80" cy="102.60" r="0.5" fill="black" />
+            <circle cx="29.10" cy="98.20" r="0.5" fill="black" />
+            <circle cx="27.40" cy="93.80" r="0.5" fill="black" />
+
+            <text x="39.40" y="119.10" font-size="1.5" text-anchor="middle" fill="black">71-72</text>
+            <text x="38.00" y="114.70" font-size="1.5" text-anchor="middle" fill="black">72-73</text>
+            <text x="36.10" y="110.30" font-size="1.5" text-anchor="middle" fill="black">73-74</text>
+            <text x="36.60" y="106.30" font-size="2.2" text-anchor="middle" fill="black">75 лет</text>
+            <text x="32.80" y="101.50" font-size="1.5" text-anchor="middle" fill="black">76-77</text>
+            <text x="31.40" y="97.10" font-size="1.5" text-anchor="middle" fill="black">77-78</text>
+            <text x="30" y="93.00" font-size="1.5" text-anchor="middle" fill="black">78-79</text>
+
+            <text id="seven1" x="34.6" y="120.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seven2" x="32.9" y="115.80" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seven3" x="31.2" y="111.40" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seven5" x="29.5" y="107" font-size="3" text-anchor="middle" fill="black">.</text>
+            <text id="seven6" x="27.8" y="102.60" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seven7" x="26.1" y="98.20" font-size="2" text-anchor="middle" fill="black">.</text>
+            <text id="seven8" x="24.4" y="93.80" font-size="2" text-anchor="middle" fill="black">.</text>
+
+            <!-- Circles -->
+            <!-- start -->
+            <circle cx="29" cy="85" r="6" fill="rgba(229, 93, 141, 255)" />
+            <text id="day" x="29" y="88" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="39" cy="85" r="4" fill="rgba(229, 93, 141, 255)" />
+            <text id="day2" x="39" y="87" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="46" cy="85" r="3" fill="rgba(229, 93, 141, 255)" />
+            <text id="day1" x="46" y="86.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+            <circle cx="61.5" cy="85" r="3" fill="rgba(229, 93, 141, 255)" />
+            <text id="day3" x="61.5" y="86.5" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="45" cy="68.5" r="3" fill="rgba(229, 93, 141, 255)" />
+            <text id="planetary" x="45" y="70" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- blue -->
+            <circle cx="45" cy="45" r="6" fill="rgba(0, 152, 184, 255)" />
+            <text id="day-month" x="45" y="48" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="52" cy="52" r="4" fill="rgba(0, 152, 184, 255)" />
+            <text id="day-month2" x="52" y="54" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="57" cy="57" r="3" fill="rgba(0, 152, 184, 255)" />
+            <text id="day-month1" x="57" y="58.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="68.5" cy="45" r="3" fill="rgba(0, 152, 184, 255)" />
+            <text id="social" x="68.5" y="46.5" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- purple -->
+            <circle cx="85" cy="29" r="6" fill="rgba(178, 85, 147, 255)" />
+            <text id="month" x="85" y="32" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="85" cy="39" r="4" fill="rgba(178, 85, 147, 255)" />
+            <text id="month2" x="85" y="41" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="85" cy="46" r="3" fill="rgba(178, 85, 147, 255)" />
+            <text id="month1" x="85" y="47.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+            <circle cx="85" cy="61.5" r="3" fill="rgba(178, 85, 147, 255)" />
+            <text id="month3" x="85" y="62.9" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="101.5" cy="45" r="3" fill="rgba(178, 85, 147, 255)" />
+            <text id="sky" x="101.5" y="46.5" font-size="4" text-anchor="middle" fill="white">?</text>
+
+
+            <!-- violet -->
+            <circle cx="125" cy="45" r="6" fill="rgba(118, 103, 160, 255)" />
+            <text id="month-year" x="125" y="47.5" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="118" cy="52" r="4" fill="rgba(118, 103, 160, 255)" />
+            <text id="month-year2" x="118" y="54" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="113" cy="57" r="3" fill="rgba(118, 103, 160, 255)" />
+            <text id="month-year1" x="113" y="58.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="125" cy="68.5" r="3" fill="rgba(118, 103, 160, 255)" />
+            <text id="inner" x="125" y="70" font-size="4" text-anchor="middle" fill="white">?</text>
+
+
+            <!-- green -->
+            <circle cx="141" cy="85" r="6" fill="rgba(97, 158, 87, 255)" />
+            <text id="year" x="141" y="88" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="131" cy="85" r="4" fill="rgba(97, 158, 87, 255)" />
+            <text id="year2" x="131" y="87" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="124" cy="85" r="3" fill="rgba(97, 158, 87, 255)" />
+            <text id="year1" x="124" y="86.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="125" cy="101.5" r="3" fill="rgba(97, 158, 87, 255)" />
+            <text id="personal" x="125" y="103" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- yellow -->
+            <circle cx="125" cy="125" r="6" fill="rgba(218, 180, 73, 255)" />
+            <text id="year-wholedate" x="125" y="127.5" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="118" cy="118" r="4" fill="rgba(218, 180, 73, 255)" />
+            <text id="year-wholedate2" x="118" y="120" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="113" cy="113" r="3" fill="rgba(218, 180, 73, 255)" />
+            <text id="year-wholedate1" x="113" y="114.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="101.5" cy="101.5" r="3" fill="rgba(218, 180, 73, 255)" />
+            <text id="year-wholedate3" x="101.5" y="103" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="101.5" cy="125" r="3" fill="rgba(218, 180, 73, 255)" />
+            <text id="men" x="101.5" y="126.5" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- red -->
+            <circle cx="85" cy="141" r="6" fill="rgba(205, 84, 81, 255)" />
+            <text id="wholedate" x="85" y="144" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="85" cy="131" r="4" fill="rgba(205, 84, 81, 255)" />
+            <text id="wholedate2" x="85" y="133" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="85" cy="124" r="3" fill="rgba(205, 84, 81, 255)" />
+            <text id="wholedate1" x="85" y="125.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="68.5" cy="125" r="3" fill="rgba(205, 84, 81, 255)" />
+            <text id="ground" x="68.5" y="126.5" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- orange -->
+            <circle cx="45" cy="125" r="6" fill="rgba(238, 141, 65, 255)" />
+            <text id="wholedate-day" x="45" y="128" font-size="8" text-anchor="middle" fill="white">?</text>
+            <circle cx="52" cy="118" r="4" fill="rgba(238, 141, 65, 255)" />
+            <text id="wholedate-day2" x="52" y="120" font-size="6" text-anchor="middle" fill="white">?</text>
+            <circle cx="57" cy="113" r="3" fill="rgba(238, 141, 65, 255)" />
+            <text id="wholedate-day1" x="57" y="114.5" font-size="4.5" text-anchor="middle" fill="white">?</text>
+
+            <circle cx="45" cy="101.5" r="3" fill="rgba(238, 141, 65, 255)" />
+            <text id="women" x="45" y="103" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- money -->
+            <circle cx="113" cy="93" r="3" fill="rgba(158, 169, 80, 255)" />
+            <text id="money" x="113" y="95" font-size="4" text-anchor="middle" fill="white">?</text>
+
+
+            <!-- love -->
+            <circle cx="93" cy="113" r="3" fill="rgba(212, 132, 77, 255)" />
+            <text id="love" x="93" y="115" font-size="4" text-anchor="middle" fill="white">?</text>
+
+            <!-- Pictures -->
+            <!-- inner -->
+            <image class="star" x="65" y="65" width="40" height="40" href="img/starr.png" />
+            <text id="star" x="85" y="86" font-size="6" text-anchor="middle" fill="black">?</text>
+            <image class="boy" x="62" y="60" width="13" height="13" href="img/boy.png" />
+            <image class="girl" x="62" y="97" width="12" height="12" href="img/girl.png" />
+            <image class="money" x="100" y="74" width="26" height="26" href="img/money.png" />
+            <image class="love" x="77" y="97" width="22" height="22" href="img/love.png" />
+
+            <!-- outside -->
+            <image class="start" x="-11.5" y="64" width="45" height="45" href="img/start.png" />
+            <image class="blue" x="15" y="15" width="35" height="35" href="img/blue.png" />
+            <image class="purple" x="67" y="-6" width="35" height="35" href="img/purple.png" />
+            <image class="violet" x="109" y="6" width="52" height="52" href="img/violet.png" />
+            <image class="green" x="140.5" y="65" width="35" height="35" href="img/green.png" />
+            <image class="yellow" x="121" y="116" width="36" height="36" href="img/yellow.png" />
+            <image class="red" x="64" y="139.5" width="42" height="42" href="img/red.png" />
+            <image class="orange" x="13.5" y="119" width="35" height="35" href="img/orange.png" />
+
+        </svg>
+    </div>
+
+    <h1>Чакральная таблица</h1>
+
+    <div id="chakras" class="table-container">
+
+        <table id="matrix">
+            <thead>
+                <tr>
+                    <th id="result">Итог</th>
+                    <th id="telo14" colspan="3"></th>
+                    <th rowspan="2" id="chakraa">Чакра</th>
+                    <th rowspan="2" id="destination">Предназначение</th>
+                </tr>
+                <tr>
+                    <th id="summa">Сумма</th>
+                    <th id="sum13"></th>
+                    <th id="telo13"></th>
+                    <th id="energy13"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>12</td>
+                    <td id="sum12"></td>
+                    <td id="telo12"></td>
+                    <td id="energy12"></td>
+                    <td class="chakra">🙏 Божественная</td>
+                    <th>Божественное</th>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td id="sum11"></td>
+                    <td id="telo11"></td>
+                    <td id="energy11"></td>
+                    <td class="chakra">🪐 Галактическая</td>
+                    <th>Галактическое</th>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td id="sum10"></td>
+                    <td id="telo10"></td>
+                    <td id="energy10"></td>
+                    <td class="chakra">☀️ Солярная</td>
+                    <th>Солярное</th>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td id="sum9"></td>
+                    <td id="telo9"></td>
+                    <td id="energy9"></td>
+                    <td class="chakra">&#127757; Планетарная</td>
+                    <th>Планетарное</th>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td id="sum8"></td>
+                    <td id="telo8"></td>
+                    <td id="energy8"></td>
+                    <td class="chakra">💫 Звёздная душа</td>
+                    <th>Духовное</th>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td id="sum7"></td>
+                    <td id="telo7"></td>
+                    <td id="energy7"></td>
+                    <td class="chakra"><img src="img/purple.png" alt="чакра">Сахасрара</td>
+                    <th>Личное (небо)</th>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td id="sum6"></td>
+                    <td id="telo6"></td>
+                    <td id="energy6"></td>
+                    <td class="chakra ajna"><img src="img/violet.png" alt="чакра"> Аджна</td>
+                    <th>Социальное</th>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td id="sum5"></td>
+                    <td id="telo5"></td>
+                    <td id="energy5"></td>
+                    <td class="chakra"><img src="img/blue.png" alt="чакра"> Вишудха</td>
+                    <th>Родовое ♂️</th>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td id="sum4"></td>
+                    <td id="telo4"></td>
+                    <td id="energy4"></td>
+                    <td class="chakra"><img src="img/green.png" alt="чакра"> Анахата</td>
+                    <th>Личное (общее)</th>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td id="sum3"></td>
+                    <td id="telo3"></td>
+                    <td id="energy3"></td>
+                    <td class="chakra"><img src="img/yellow.png" alt="чакра"> Манипура</td>
+                    <th>Родовое (общее)</th>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td id="sum2"></td>
+                    <td id="telo2"></td>
+                    <td id="energy2"></td>
+                    <td class="chakra"><img src="img/orange.png" alt="чакра"> Свадхистана</td>
+                    <th>Родовое ♀️</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td id="sum1"></td>
+                    <td id="telo1"></td>
+                    <td id="energy1"></td>
+                    <td class="chakra"><img src="img/red.png" alt="чакра"> Муладхара</td>
+                    <th>Личное (земля)</th>
+                </tr>
+                <tr>
+                    <th class="end1"></th>
+                    <th class="end2">Тело</th>
+                    <th class="end3">Энергия</th>
+                    <th class="end4">Эмоция</th>
+                    <th class="end5"></th>
+                    <th></th>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+<script src="main.js"></script>
+
+</html>

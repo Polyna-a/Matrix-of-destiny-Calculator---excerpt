@@ -1,0 +1,226 @@
+
+* {
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
+body {
+    text-align: center;
+    background-color: #e6ebff;
+    padding: 20px;
+}
+
+h1 {
+    color: #2c48b5;
+}
+
+h4 {
+    color: #2c48b5;
+}
+
+label {
+    color: #2c48b5;
+}
+
+.input {
+    margin-bottom: 20px;
+}
+
+.date-select {
+    padding: 10px 16px;
+    border: 2px solid #2c48b5;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #2c48b5;
+    background-color: #ffffff;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    cursor: pointer;
+    padding-right: 40px;
+}
+
+.date-select:focus {
+    outline: none;
+    box-shadow: 0 0 8px rgba(44, 72, 181, 0.3);
+    border-color: #1a2d7e;
+    background-color: #f9fbff;
+}
+
+.date-select:hover {
+    border-color: #1a2d7e;
+}
+
+button {
+    padding: 10px 24px;
+    border: 2px solid #2c48b5;
+    border-radius: 8px;
+    background-color: #2c48b5;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #1a2d7e;
+    border-color: #1a2d7e;
+    box-shadow: 0 4px 12px rgba(44, 72, 181, 0.3);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 6px rgba(44, 72, 181, 0.2);
+}
+
+svg {
+    padding-top: 30px;
+    text-align: center;
+    width: 700px;
+    height: 700px;
+
+}
+
+.base-square,
+.rotated-square {
+    fill: none;
+    stroke: #333;
+    stroke-width: 0.5;
+}
+
+.rotated-square {
+    transform: rotate(45deg);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.table-container {
+    max-width: 700px;
+    /* максимальная ширина таблицы */
+    margin: 0 auto;
+    /* центрирование таблицы */
+    overflow-x: auto;
+    /* горизонтальный скролл при маленьких экранах */
+}
+
+#matrix {
+    width: 100%;
+    /* border-collapse: collapse; */
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+#matrix th,
+#matrix td
+ {
+    border: 1px solid #444;
+    /* padding: 8px; */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#matrix td:nth-child(1) {
+    width: 30px;
+}
+
+#matrix th:nth-child(2),
+#matrix td:nth-child(2),
+#matrix th:nth-child(3),
+#matrix td:nth-child(3),
+#matrix th:nth-child(4),
+#matrix td:nth-child(4) {
+    width: 60px;
+}
+
+#matrix th:nth-child(5),
+#matrix td:nth-child(5) {
+    width: 120px;
+}
+
+#matrix th:nth-child(6),
+#matrix td:nth-child(6) {
+    width: 120px;
+}
+
+
+#matrix td.chakra,
+#matrix td.chakra img {
+    vertical-align: middle;
+    text-align: left;
+}
+
+#matrix td.pchakra,
+#matrix td.pchakra img  {
+    vertical-align: middle;
+    text-align: left;
+}
+
+/* Высота рядков */
+#matrix tr {
+    height: 50px;
+}
+
+/* Чередующиеся цвета рядков */
+#matrix tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Hover эффект */
+#matrix tbody tr:hover {
+    background-color: #f5f5f5;
+    transition: 0.2s;
+}
+
+/* Оформление заголовков */
+#matrix th {
+    background-color: #dce3ffa3;
+    font-weight: bold;
+}
+
+#telo14,
+#result {
+    background-color: #dce3ffa3 !important;
+    /* делает фон белым */
+    color: black;
+    /* цвет текста, если понадобится */
+}
+
+#summa,
+#sum13,
+#telo13,
+#energy13 {
+    background-color: #fafafa !important;
+}
+
+/* th {
+    background: #becaf9;
+} */
+
+*/
+
+/* Для названия чакр + картинок */
+.chakra {
+    display: flex;
+    align-items: center;
+    /* вертикальное выравнивание текста и картинки */
+    gap: 1px;
+    /* расстояние между текстом и картинкой */
+    font-size: 15px;
+    /* размер шрифта */
+}
+
+.chakra img {
+    width: 2.2em;
+    /* размер относительно текста */
+    height: 2.2em;
+    /* чтобы картинка была квадратной */
+    object-fit: contain;
+    /* чтобы не растягивалась */
+}
